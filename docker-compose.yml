@@ -1,5 +1,7 @@
 version: "3.8"
 
+name : koperasi-app
+
 networks:
   koperasi_network:
     driver: bridge

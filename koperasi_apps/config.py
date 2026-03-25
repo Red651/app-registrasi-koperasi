@@ -11,23 +11,13 @@ class Config:
     SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
     
     # Database configuration - supports both SQLite and MySQL
-    DATABASE_TYPE = os.getenv('DATABASE_TYPE', 'sqlite')  # 'sqlite' or 'mysql'
-    
-    if DATABASE_TYPE == 'mysql':
-        # MySQL configuration
-        DB_HOST = os.getenv('DB_HOST', 'localhost')
-        DB_PORT = os.getenv('DB_PORT', '3306')
-        DB_NAME = os.getenv('DB_NAME', 'koperasi')
-        DB_USER = os.getenv('DB_USER', 'koperasi_user')
-        DB_PASSWORD = os.getenv('DB_PASSWORD', 'koperasi_pass')
-        SQLALCHEMY_DATABASE_URI = f'mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}'
-    else:
-        # SQLite configuration (default) - use relative path for better portability
-        _instance_path = os.path.join(os.path.dirname(__file__), 'instance')
-        os.makedirs(_instance_path, exist_ok=True)
-        _db_path = os.path.join(_instance_path, 'koperasi.db')
-        # Use forward slashes for cross-platform compatibility
-        SQLALCHEMY_DATABASE_URI = f'sqlite:///{_db_path}'
+    # SQLite configuration - koperasi/koperasi.db at root
+    _root_path = os.path.dirname(os.path.dirname(__file__))
+    _db_dir = os.path.join(_root_path, 'koperasi')
+    os.makedirs(_db_dir, exist_ok=True)
+    _db_path = os.path.join(_db_dir, 'koperasi.db')
+    # Use forward slashes for cross-platform compatibility
+    SQLALCHEMY_DATABASE_URI = f'sqlite:///{_db_path}'
     
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
